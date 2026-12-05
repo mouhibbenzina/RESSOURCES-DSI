@@ -1,0 +1,39 @@
+insert into client values(1,'sami amri','zaghouan');
+insert into client values(2,'Amira Sallami','zaghouan');
+insert into client values(3,'Rami Awadi','beja');
+insert into client values(4,'Rania ben ali','ben arous');
+insert into client values(5,'mohamed mekni','Sousse');
+insert into client values(6,'ahmed hammemi','Sousse');
+
+insert into categorie_article values(1,'four');
+insert into categorie_article values(2,'hotte');
+insert into categorie_article values(3,'machine a laver');
+
+insert into article values(1,'four focus f11',32,600,1);
+insert into article values(2,'four haier f12',28,700,1);
+insert into article values(3,'four lg f13',42,680,1);
+
+insert into article values(4,'hotte focus h11',6,600,2);
+insert into article values(5,'hotte haier h12',5,700,2);
+insert into article values(6,'hotte lg h13',4,9,2);
+
+insert into article values(7,'machine haier m11',75,1600,3);
+insert into article values(8,'machine samsung m12',60,1700,3);
+insert into article values(9,'machine lg m13',55,1680,3);
+
+insert into magasin values(1,1200,'ben arous');
+insert into magasin values(2,800,'zaghouan');
+insert into magasin values(3,2000,'Nabeul');
+
+insert into vente values(1,1,1,2,'12/02/2023',2);
+insert into vente values(2,1,5,3,'10/01/2022',1);
+insert into vente values(3,1,9,1,'24/06/2022',3);
+
+insert into vente values(4,2,8,1,'24/07/1998',1);
+insert into vente values(5,3,5,1,'24/06/2020',1);
+
+insert into vente values(6,4,4,3,'31/01/2017',1);
+insert into vente values(7,5,8,1,'04/03/2021',1);
+insert into vente values(8,6,7,2,'11/01/2019',2);
+insert into vente values(9,3,4,2,'21/05/2022',2);
+insert into vente values(10,2,4,3,'03/10/2020',3);

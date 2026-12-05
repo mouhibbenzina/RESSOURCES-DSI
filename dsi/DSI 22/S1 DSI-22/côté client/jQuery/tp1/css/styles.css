@@ -1,0 +1,4 @@
+.champ{ border-color:#ccc;color:#555;}
+
+#erreur{display:none}
+#erreur p{color: red;}

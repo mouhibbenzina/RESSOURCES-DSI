@@ -1,0 +1,810 @@
+//Begin listDepartementsOnClick
+function listDepartementsOnClick() {
+    $.ajax({
+        url: 'admin/services/Departement.php?action=read',
+        type: 'GET',
+        dataType: 'JSON',
+        data: ''
+    })
+        .done(function (res) {
+            if (res.success) {
+                let template = $('#listTemplate').html();
+                let compiled = Template7(template).compile();
+                let rendered = compiled(res);
+                $('#sectionTemplate').html(rendered);
+                $('.mdb-select').materialSelect();
+            }
+            else {
+                swal(res.swal);
+            }
+        })
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        })
+}
+
+//End listDepartementsOnClick
+
+//Begin getDepartementById
+function getDepartementById(idDepartement) {
+    let url = 'admin/services/Departement.php';
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "getDepartementById",
+        "idDepartement": idDepartement
+    });
+
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: myJSON,
+        dataType: 'JSON'
+    })
+        .done(function (res) {
+            if (res.success) {
+                let template = $('#showTemplate').html();
+                let compiled = Template7(template).compile();
+                let rendered = compiled(res);
+                $('#formDepartement').html(rendered);
+                $('.mdb-select').materialSelect();
+            } else {
+                swal(res.swal);;
+            }
+        })
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        })
+}
+//End getDepartementById
+
+//Begin deleteDepartementOnClick
+function deleteDepartementOnClick(idDepartement) {
+    let url = 'admin/services/Departement.php';
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "getTextBeforeDelete",
+    });
+
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: myJSON,
+        dataType: 'JSON'
+    })
+        .done(function (res) {
+            if (res.success) {
+                swal(res.swal)
+                    .then((isConfirm) => {
+                        if (isConfirm) {
+                            let url = 'admin/services/Departement.php';
+                            let myJSON = JSON.stringify({
+                                "url": url,
+                                "action": "delete",
+                                "idDepartement": idDepartement
+                            });
+
+                            $.ajax({
+                                url: url,
+                                type: 'POST',
+                                data: myJSON,
+                                dataType: 'JSON'
+                            })
+
+                                .done(function (res) {
+                                    if (res.success) {
+                                        swal(res.swal);
+                                        loadView('views/departement/list.html', '#content', 'listDepartementsOnClick();');
+                                    }
+                                })
+
+                                .fail(function (res) {
+                                    if (!res.success) {
+                                        swal(res.swal);
+                                    }
+                                })
+                                .always(function () {
+
+                                });
+
+                        }
+                    });
+            }
+        });
+}
+
+//End deleteDepartementOnClick
+
+//Begin initFormCreateDepartement
+function initFormCreateDepartement() {
+    let url = 'admin/services/Departement.php';
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "getTextBeforeCreate",
+    });
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: myJSON,
+        dataType: 'JSON'
+    })
+        .done(function (res) {
+            if (res.success) {
+                let template = $('#createTemplate').html();
+                let compiled = Template7(template).compile();
+                let rendered = compiled(res);
+                $('#formDepartement').html(rendered);
+                $('.mdb-select').materialSelect();
+            } else {
+                swal(res.swal);
+            }
+        })
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        })
+}
+
+//End initFormCreateDepartement
+
+// Begin initFormSearchDepartement
+function initFormSearchDepartement() {
+    let url = 'admin/services/Departement.php';
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "getTextBeforeSearch",
+    });
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: myJSON,
+        dataType: 'JSON'
+    })
+        .done(function (res) {
+            if (res.success) {
+                let template = $('#searchTemplate').html();
+                let compiled = Template7(template).compile();
+                let rendered = compiled(res);
+                $('#formSearch').html(rendered);
+                $('.mdb-select').materialSelect();
+            } else {
+                swal(res.swal);
+            }
+        })
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        })
+}
+
+
+//End initFormSearchDepartement
+
+//Begin createDepartementOnClick
+function createDepartementOnClick() {
+    let url = 'admin/services/Departement.php';
+    let data = {
+        'idDepartement': $('#idDepartement').val(),
+        'designDepartement': $('#designDepartement').val()
+    };
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "create",
+        "data": data
+    });
+
+    $.ajax({
+        url: url,
+        type: 'POST',
+        dataType: 'JSON',
+        data: myJSON
+    })
+        .done(function (res) {
+            if (res.success) {
+                swal(res.swal);
+                loadView('views/departement/create.html', '#content', 'initFormCreateDepartement();');
+            } else {
+                swal(res.swal);
+            }
+        })
+
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        });
+
+}
+//End createDepartementOnClick
+
+//Begin updateDepartementOnClick
+function updateDepartementOnClick() {
+    let url = 'admin/services/Departement.php';
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "getTextBeforeUpdate",
+    });
+
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: myJSON,
+        dataType: 'JSON'
+    })
+        .done(function (res) {
+            if (res.success) {
+                swal(res.swal)
+                    .then((isConfirm) => {
+                        if (isConfirm) {
+                            let url = 'admin/services/Departement.php';
+                            let data = {
+                                'idDepartement': $('#idDepartement').val(),
+                                'designDepartement': $('#designDepartement').val()
+                            };
+                            let myJSON = JSON.stringify({
+                                "url": url,
+                                "action": "update",
+                                "data": data
+                            });
+
+                            $.ajax({
+                                url: url,
+                                type: 'POST',
+                                data: myJSON,
+                                dataType: 'JSON'
+                            })
+
+                                .done(function (res) {
+                                    if (res.success) {
+                                        swal(res.swal);
+                                        loadView('views/departement/list.html', '#content', 'listDepartementsOnClick();');
+                                    }
+                                })
+
+                                .fail(function (res) {
+                                    if (!res.success) {
+                                        swal(res.swal);
+                                    }
+                                })
+                                .always(function () {
+
+                                });
+
+                        }
+                    });
+            }
+        });
+}
+//End updateDepartementOnClick
+
+//Begin searchDepartementOnButtonClick
+function searchDepartementOnButtonClick() {
+
+    let critere = $('#critere').val();
+    let valeur = $('#valeur').val();
+    if (critere === '' || valeur === '') {
+        let url = 'admin/services/Departement.php';
+        let myJSON = JSON.stringify({
+            "url": url,
+            "action": "getTextAfterButtonSearch"
+        });
+        $.ajax({
+            url: url,
+            type: 'POST',
+            dataType: 'JSON',
+            data: myJSON
+        })
+            .done(function (res) {
+                if (res.success) {
+                    swal(res.swal);
+                }
+            })
+
+            .fail(function (res) {
+                if (!res.success) {
+                    swal(res.swal);
+                }
+            })
+            .always(function () {
+
+            });
+    }
+    else {
+        let str = JSON.stringify({
+            "url": 'admin/services/Departement.php',
+            "action": "search",
+            "critere": critere,
+            "valeur": valeur
+        });
+        window.localStorage.setItem('data', str);
+        loadView('views/departement/list.html', '#content', 'searchDepartementList();');
+
+    }
+
+}
+//End searchDepartementOnButtonClick
+
+//Begin searchDepartementList
+function searchDepartementList() {
+    let myJSON = JSON.parse( window.localStorage.getItem('data') );
+    window.localStorage.clear();
+    $.ajax({
+        url: myJSON.url,
+        type: 'POST',
+        dataType: 'JSON',
+        data: JSON.stringify(myJSON)
+    })
+        .done(function (res) {
+            if (res.success) {
+                let template = $('#listTemplate').html();
+                let compiled = Template7(template).compile();
+                let rendered = compiled(res);
+                $('#sectionTemplate').html(rendered);
+                $('.mdb-select').materialSelect();
+                $('#listTitle').html('resultat du recherche');
+            }
+            else {
+                swal(res.swal);
+            }
+        })
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        })
+}
+//End searchDepartementList
+
+//Utilisez cette fonction lorsque la clé primaire est du type int ou autoincrement
+//Begin newIdDepartement
+function newIdDepartement() {
+
+}
+//End newIdDepartement
+
+
+
+-----------------------------------------------------------------------------------------------------
+employe.js
+---------------------------------------------------------------------------------------------------------
+
+//Begin listEmployesOnClick
+function listEmployesOnClick() {
+    $.ajax({
+        url: 'admin/services/Employe.php?action=read',
+        type: 'GET',
+        dataType: 'JSON',
+        data: ''
+    })
+        .done(function (res) {
+            if (res.success) {
+                let template = $('#listTemplate').html();
+                let compiled = Template7(template).compile();
+                let rendered = compiled(res);
+                $('#sectionTemplate').html(rendered);
+                $('.mdb-select').materialSelect();
+            }
+            else {
+                swal(res.swal);
+            }
+        })
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        })
+}
+
+//End listEmployesOnClick
+
+//Begin getEmployeById
+function getEmployeById(matricule) {
+    let url = 'admin/services/Employe.php';
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "getEmployeById",
+        "matricule": matricule
+    });
+
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: myJSON,
+        dataType: 'JSON'
+    })
+        .done(function (res) {
+            if (res.success) {
+                let template = $('#showTemplate').html();
+                let compiled = Template7(template).compile();
+                let rendered = compiled(res);
+                $('#formEmploye').html(rendered);
+                $('.mdb-select').materialSelect();
+
+            } else {
+                swal(res.swal);;
+            }
+        })
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        })
+}
+//End getEmployeById
+
+//Begin deleteEmployeOnClick
+function deleteEmployeOnClick(matricule) {
+    let url = 'admin/services/Employe.php';
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "getTextBeforeDelete",
+    });
+
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: myJSON,
+        dataType: 'JSON'
+    })
+        .done(function (res) {
+            if (res.success) {
+                swal(res.swal)
+                    .then((isConfirm) => {
+                        if (isConfirm) {
+                            let url = 'admin/services/Employe.php';
+                            let myJSON = JSON.stringify({
+                                "url": url,
+                                "action": "delete",
+                                "matricule": matricule
+                            });
+
+                            $.ajax({
+                                url: url,
+                                type: 'POST',
+                                data: myJSON,
+                                dataType: 'JSON'
+                            })
+
+                                .done(function (res) {
+                                    if (res.success) {
+                                        swal(res.swal);
+                                        loadView('views/Employe/list.html', '#content', 'listEmployesOnClick();');
+                                    }
+                                })
+
+                                .fail(function (res) {
+                                    if (!res.success) {
+                                        swal(res.swal);
+                                    }
+                                })
+                                .always(function () {
+
+                                });
+
+                        }
+                    });
+            }
+        });
+}
+
+//End deleteEmployeOnClick
+
+//Begin initFormCreateEmploye
+function initFormCreateEmploye() {
+    let url = 'admin/services/Employe.php';
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "getTextBeforeCreate",
+    });
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: myJSON,
+        dataType: 'JSON'
+    })
+        .done(function (res) {
+            if (res.success) {
+                let template = $('#createTemplate').html();
+                let compiled = Template7(template).compile();
+                let rendered = compiled(res);
+                $('#formEmploye').html(rendered);
+                $('.mdb-select').materialSelect();
+            } else {
+                swal(res.swal);
+            }
+        })
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        })
+}
+
+//End initFormCreateEmploye
+
+// Begin initFormSearchEmploye
+function initFormSearchEmploye() {
+    let url = 'admin/services/Employe.php';
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "getTextBeforeSearch",
+    });
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: myJSON,
+        dataType: 'JSON'
+    })
+        .done(function (res) {
+            if (res.success) {
+                let template = $('#searchTemplate').html();
+                let compiled = Template7(template).compile();
+                let rendered = compiled(res);
+                $('#formSearch').html(rendered);
+                $('.mdb-select').materialSelect();
+            } else {
+                swal(res.swal);
+            }
+        })
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        })
+}
+
+
+//End initFormSearchEmploye
+
+//Begin createEmployeOnClick
+function createEmployeOnClick() {
+    let url = 'admin/services/Employe.php';
+    if($('#cadre').get(0).checked){
+        cadre = 'O';
+    }
+    else{
+        cadre = 'N';
+    }
+    let data = {
+        'matricule': $('#matricule').val(),
+        'nom': $('#nom').val(),
+        'prenom': $('#prenom').val(),  
+        'cadre': cadre,  
+        'cin': $('#cin').val(),
+        'tel': $('#tel').val(),
+        'idDepartement': $('#idDepartement').val()
+    };
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "create",
+        "data": data
+    });
+
+    $.ajax({
+        url: url,
+        type: 'POST',
+        dataType: 'JSON',
+        data: myJSON
+    })
+        .done(function (res) {
+            if (res.success) {
+                swal(res.swal);
+                loadView('views/Employe/create.html', '#content', 'initFormCreateEmploye();');
+            } else {
+                swal(res.swal);
+            }
+        })
+
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        });
+
+}
+//End createEmployeOnClick
+
+//Begin updateEmployeOnClick
+function updateEmployeOnClick() {
+    let url = 'admin/services/Employe.php';
+    let myJSON = JSON.stringify({
+        "url": url,
+        "action": "getTextBeforeUpdate",
+    });
+
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: myJSON,
+        dataType: 'JSON'
+    })
+        .done(function (res) {
+            if (res.success) {
+                swal(res.swal)
+                    .then((isConfirm) => {
+                        if (isConfirm) {
+                            let url = 'admin/services/Employe.php';
+                            if($('#cadre').get(0).checked){
+                                cadre = 'O';
+                            }
+                            else{
+                                cadre = 'N';
+                            }
+                            let data = {
+                                'matricule': $('#matricule').val(),
+                                'nom': $('#nom').val(),
+                                'prenom': $('#prenom').val(),  
+                                'cadre': cadre,  
+                                'cin': $('#cin').val(),
+                                'tel': $('#tel').val(),
+                                'idDepartement': $('#idDepartement').val()
+                            };
+                            let myJSON = JSON.stringify({
+                                "url": url,
+                                "action": "update",
+                                "data": data
+                            });
+
+                            $.ajax({
+                                url: url,
+                                type: 'POST',
+                                data: myJSON,
+                                dataType: 'JSON'
+                            })
+
+                                .done(function (res) {
+                                    if (res.success) {
+                                        swal(res.swal);
+                                        loadView('views/Employe/list.html', '#content', 'listEmployesOnClick();');
+                                    }
+                                })
+
+                                .fail(function (res) {
+                                    if (!res.success) {
+                                        swal(res.swal);
+                                    }
+                                })
+                                .always(function () {
+
+                                });
+
+                        }
+                    });
+            }
+        });
+}
+//End updateEmployeOnClick
+
+//Begin searchEmployeOnButtonClick
+function searchEmployeOnButtonClick() {
+
+    let critere = $('#critere').val();
+    let valeur = $('#valeur').val();
+    if (critere === '' || valeur === '') {
+        let url = 'admin/services/Employe.php';
+        let myJSON = JSON.stringify({
+            "url": url,
+            "action": "getTextAfterButtonSearch",
+        });
+        $.ajax({
+            url: url,
+            type: 'POST',
+            dataType: 'JSON',
+            data: myJSON
+        })
+            .done(function (res) {
+                if (res.success) {
+                    swal(res.swal);
+                } else {
+                    swal(res.swal);
+                }
+            })
+
+            .fail(function (res) {
+                if (!res.success) {
+                    swal(res.swal);
+                }
+            })
+            .always(function () {
+
+            });
+    }
+    else {
+        let str = JSON.stringify({
+            "url": 'admin/services/Employe.php',
+            "action": "search",
+            "critere": critere,
+            "valeur": valeur
+        });
+        window.localStorage.setItem('data', str);
+        loadView('views/Employe/list.html', '#content', 'searchEmployeList();');
+
+    }
+
+}
+//End searchEmployeOnButtonClick
+
+//Begin searchEmployeList
+function searchEmployeList() {
+    let myJSON = JSON.parse(window.localStorage.getItem('data'));
+    window.localStorage.clear();
+    $.ajax({
+        url: myJSON.url,
+        type: 'POST',
+        dataType: 'JSON',
+        data: JSON.stringify(myJSON)
+    })
+        .done(function (res) {
+            if (res.success) {
+                let template = $('#listTemplate').html();
+                let compiled = Template7(template).compile();
+                let rendered = compiled(res);
+                $('#sectionTemplate').html(rendered);
+                $('.mdb-select').materialSelect();
+                $('#listTitle').html('resultat du recherche');
+            } else {
+                swal(res.swal);;
+            }
+        })
+        .fail(function (res) {
+            if (!res.success) {
+                swal(res.swal);
+            }
+        })
+        .always(function () {
+
+        })
+}
+//End searchEmployeList
+
+//Utilisez cette fonction lorsque la clé primaire est du type int ou autoincrement
+//Begin newIdEmploye
+function newIdEmploye() {
+
+}
+//End newIdEmploye
+
+
+
+
+
+
+

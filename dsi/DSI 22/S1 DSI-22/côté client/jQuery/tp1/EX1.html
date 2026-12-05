@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css\styles.css">
+    <title>Ex1</title>
+</head>
+<body>
+    <div>
+    <h3>veuillez remplir tous les champs du formulaire!</h3>
+    </div>
+<div id="erreur">
+        <p >Erreur : Tous les champs du formulaire doivent etre remplis</p>
+    </div>
+    <form action="" method="post">
+        <label for="pseudo">Pseudonyme :</label><input type="text" id="pseudo" class="champ" class="ps"> <br><br>
+        <label for="mail">E-mail :</label> <input type="text" id="mail" class="champ" class="ma"> <br><br>
+        <label for="mdp">mot de  :</label><input type="password" id="mdp" class="champ" class="mdp"> <br><br>
+        <label for="confirmation">confirmation :</label> <input type="password" id="confirmation" class="champ" class="conf"> <br><br><br>
+
+        <input type="button" id="envoi" value="envoyer"><input type="reset" id="effacer" value="Effacer">
+      
+    </form>
+
+    <script src="js\jquery-3.6.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            let $pseudo=$('#pseudo'),
+            $mail=$('#mail'),
+            $mdp=$("#mdp"),
+            $confirmation=$('#confirmation'),
+            $envoi=$('#envoi'),
+            $reset=$('#effacer'),
+            $erreur=$('#erreur'),
+            $champ=$('.champ');
+
+
+            $champ.change(function () {
+                if($(this).val() ===''){
+                    $(this).css({borderColor :'#ccc', color:'#555'})
+                }
+                else if($(this).val().length <5){
+                     $(this).css({
+                            border:'3px solid red',
+                            color:'red'
+                        })} 
+                else{ $(this).css({
+                            border:'3px solid green',
+                            color:'green'
+                        })}
+                        if ($(this).attr('id')==='mdp'){
+                            $(this).css({borderColor :'#ccc', color:'#555'})
+                        }
+                if ($(this).attr('id')==='confirmation') {
+                    if (($confirmation.val()==$mdp.val())) {
+                        $confirmation.css({color:'green',border:'3px solid green'})
+                        $mdp.css({color:'green',border:'3px solid green'})
+                        }
+                    else{
+                        $confirmation.css({border:'3px solid red',color:'red'})
+                        $mdp.css({border:'3px solid red',color:'red'})
+                        }
+                }
+            })
+
+
+
+            $envoi.click( function(){
+                valid = true;
+                if((verifier($pseudo))||(verifier($mail))||(verifier($mdp))||(verifier($confirmation))){
+                    $.each($champ,function(index,value){
+                        if(!$(value).val()){
+                            $(this).css("border", "2px solid red");
+                        }
+                    })
+                    $erreur.css("display", "block");
+                    valid=false;
+                }
+                else if(($champ.val().length<5)||($mdp.val()!=$confirmation.val())){
+                    $erreur.css("display", "none");
+                    valid=false;
+                }
+                return valid;
+            });
+
+            //done
+            $('#effacer').click(function () {
+                $champ.css({borderColor :'#ccc', color:'#555'})
+                $champ.val(' ')
+                $erreur.hide()
+            });
+
+            function verifier(champ){
+                if(champ.val().length==0){
+                    return true;
+                }
+                else{
+                    return false;
+                }
+            }
+
+        })
+
+    </script>
+    
+</body>
+</html>
+
+

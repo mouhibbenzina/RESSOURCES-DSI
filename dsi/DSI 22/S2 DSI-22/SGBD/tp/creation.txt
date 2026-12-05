@@ -1,0 +1,24 @@
+alter table vente drop constraint fk32;
+alter table vente drop constraint fk33;
+alter table vente drop constraint fk43;
+
+drop table vente;
+drop table magasin;
+drop table client;
+drop table article;
+drop table categorie_article;
+create table client(num_clt number primary key,nom_prenom varchar(50),adresse varchar(50));
+
+create table categorie_article(num_categorie number primary key,nom_categorie varchar(50));
+
+create table article(num_art number primary key,designation varchar(50),poids number,prix_vente number,num_categorie number, constraint fk31 foreign key(num_categorie) references categorie_article(num_categorie));
+
+create table magasin(num_mg number primary key, surface number,ville varchar(50));
+
+create table vente(numv number,num_clt number,num_art number,num_mg number,datev date, qte number,primary key(numv));
+
+alter table vente add constraint fk32 foreign key(num_clt) references client(num_clt); 
+
+alter table vente add constraint fk33 foreign key(num_mg) references magasin(num_mg); 
+
+alter table vente add constraint fk43 foreign key(num_art) references article(num_art); 

@@ -1,0 +1,146 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+/* run this program using the console pauser or add your own getch, system("pause") or input loop */
+typedef struct noeud{
+	int val ;
+	struct noeud * suiv;
+	struct noeud * prec;
+}noeud;
+
+typedef struct liste{
+	struct noeud *tete;
+	struct noeud *queue;
+}liste;
+
+void init(liste *l)
+{
+	l->tete=NULL;
+	l->queue=NULL;
+}
+
+void ajoutete( liste *l,int x)
+{
+	struct noeud *p;
+	p=(struct noeud*)malloc(sizeof(struct noeud) );
+	p->val =x;
+	p->prec=NULL;
+	p->suiv=l->tete;
+	if(l->tete==NULL)
+	{
+		l->tete=p;
+		l->queue=p;
+	}
+	else
+	{
+		(l->tete)->prec=p;
+		l->tete=p;
+	}
+}
+
+void ajoutqueue( liste *l,int x)
+{
+	struct noeud *p;
+	p=(struct noeud*)malloc(sizeof(struct noeud) );
+	p->val =x;
+	p->suiv=NULL;
+	p->prec=l->queue;
+	if(l->queue==NULL)
+	{
+		l->tete=p;
+		l->queue=p;
+	}
+	else
+	{
+		(l->queue)->suiv=p;
+		l->queue=p;
+	}
+}
+
+void affiche(liste l)
+{
+	int nb=1;
+	struct noeud *tmp;
+	tmp=l.tete;
+	while(tmp!=NULL)
+	{ 
+	printf(" l'element %d est %d \n" ,nb,tmp->val);
+	nb++;
+	tmp=tmp->suiv;
+	}
+}
+
+
+int taille(liste l)
+{
+		int nb=0;
+	struct noeud *tmp;
+	tmp=l.tete;
+	while(tmp!=NULL)
+	{
+		nb++;
+		tmp=tmp->suiv;
+	}
+	return(nb);
+}
+
+
+void supprimetete(liste *l)
+{
+	if(l->tete!=NULL)
+	{
+		struct noeud *p;
+		p=l->tete;
+		if (l->tete=l->queue)
+		{
+			l->tete=NULL;
+			l->queue=NULL;
+		}
+		else
+		{
+			l->tete=(l->tete)->suiv;
+			(l->tete)->prec=NULL;
+		}
+		free(p);
+	}
+}
+
+
+void supprimequeue(liste *l)
+{
+	if(l->tete!=NULL)
+	{
+		struct noeud *p;
+		p=l->queue;
+		if (l->tete=l->queue)
+		{
+			l->tete=NULL;
+			l->queue=NULL;
+		}
+		else
+		{
+			l->queue=(l->queue)->prec;
+			(l->queue)->suiv=NULL;
+		}
+		free(p);
+	}
+}
+
+int main()
+ {
+ 	int x,i,y;
+ 	liste m;
+ 	init(&m);
+ 	printf("voulez vous ajouter un elemant ? \n si oui tapez 1    si non tapez 0 ");
+ 	scanf("%d",&x);
+ 	while(x==1)
+ 	{
+ 		printf("choisir la valeur de l'element ");
+ 		scanf("%d",&y);
+ 		ajoutete(&m,y);
+ 		printf("voulez vous ajouter un elemant ? \n si oui tapez 1    si non tapez 0 ");
+ 	    scanf("%d",&x);
+	 }
+	 affiche(m);
+	return 0;
+}
